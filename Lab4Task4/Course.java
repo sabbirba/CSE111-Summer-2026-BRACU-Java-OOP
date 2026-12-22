@@ -6,10 +6,8 @@ public class Shop {
     private int itemCount;
     private int capacity;
 
-
     // Constructor 1
     public Shop(String name, int capacity) {
-
         this.name = name;
         this.capacity = capacity;
 
@@ -19,10 +17,8 @@ public class Shop {
         System.out.println(name + " shop created!");
     }
 
-
     // Constructor 2
     public Shop(int capacity) {
-
         name = "Mega";
         this.capacity = capacity;
 
@@ -32,10 +28,8 @@ public class Shop {
         System.out.println("Mega shop created!");
     }
 
-
     // Adds a normal item
     public void addItem(String item, int price) {
-
         if (itemCount >= capacity) {
             System.out.println(item + ", could not be added");
             return;
@@ -47,10 +41,8 @@ public class Shop {
         itemCount++;
     }
 
-
     // Copies an item from another Shop object
     public void addItem(Shop sourceShop, String item) {
-
         int index = sourceShop.findItem(item);
 
         if (index == -1) {
@@ -60,33 +52,23 @@ public class Shop {
             return;
         }
 
-        addItem(
-            sourceShop.itemNames[index],
-            sourceShop.itemPrices[index]
-        );
+        addItem(sourceShop.itemNames[index], sourceShop.itemPrices[index]);
     }
-
 
     // Checks whether an item can be purchased
     public void purchase(String item) {
-
         int index = findItem(item);
 
         if (index == -1) {
-            System.out.println(
-                item + ", is not available in this shop"
-            );
+            System.out.println(item + ", is not available in this shop");
         } else {
             System.out.println("Purchase Complete!");
         }
     }
 
-
     // Searches for an item and returns its index
     private int findItem(String item) {
-
         for (int i = 0; i < itemCount; i++) {
-
             if (itemNames[i].equals(item)) {
                 return i;
             }
@@ -95,10 +77,8 @@ public class Shop {
         return -1;
     }
 
-
     // Displays Shop information
     public void info() {
-
         System.out.println("Shop Name: " + name);
         System.out.println("Item Details:");
 
@@ -110,9 +90,7 @@ public class Shop {
         System.out.println(itemCount + " / " + capacity);
 
         for (int i = 0; i < itemCount; i++) {
-            System.out.println(
-                itemNames[i] + " - " + itemPrices[i] + " Tk"
-            );
+            System.out.println(itemNames[i] + " - " + itemPrices[i] + " Tk");
         }
     }
 }
